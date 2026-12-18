@@ -9,3 +9,4 @@
 .latexmkrc text eol=lf
 *.pdf binary
 *.hwp binary
+*.ttf binary

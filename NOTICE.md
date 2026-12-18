@@ -9,3 +9,5 @@ This unofficial Hanyang University thesis template is adapted from **Hanyang Uni
 The adapted template, original documentation, and contributor-created examples are licensed under CC BY 4.0. See [LICENSE](LICENSE). Preserve the attribution, license notices, and indication of modifications when redistributing adapted material.
 
 The university-issued blank HWP form and official research ethics pledge wording reproduced in the LaTeX and PDF examples are institutional materials. Rights in those materials remain with their respective rights holders. The template license applies to the contributors' work and does not grant additional rights in university-issued materials.
+
+The unmodified Nanum Gothic Regular font (`forms/NanumGothic-Regular.ttf`) is distributed under the SIL Open Font License 1.1. Copyright (c) 2010, NHN Corporation. Font designed by Sandoll Communications Inc. Source: [Google Fonts, Nanum Gothic](https://github.com/google/fonts/tree/main/ofl/nanumgothic). See [NanumGothic-OFL.txt](forms/NanumGothic-OFL.txt) for its complete copyright and license notice.

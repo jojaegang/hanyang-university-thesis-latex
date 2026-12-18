@@ -31,6 +31,7 @@ Windows의 MiKTeX 설치 및 오류 해결, macOS 호환성, VS Code 빌드는 �
 | `forms/research-ethics-pledges.tex` | HY-in 출력본에 맞춘 국문·영문 연구윤리서약서 LaTeX 예제 |
 | `forms/research-ethics-pledges.pdf` | 국문·영문 연구윤리서약서 두 쪽의 PDF |
 | `forms/research-ethics-pledges-master.tex`, `.pdf` | 석사 학위명 예제 서약서 소스 및 PDF |
+| `forms/NanumGothic-Regular.ttf`, `NanumGothic-OFL.txt` | 서약서 재생성에 사용하는 나눔고딕 글꼴 및 OFL 라이선스 |
 | `forms/논문심사결과보고서_회의록_빈양식.hwp` | 학교에서 배포한 원본 빈 한글 양식 |
 | `example.pdf`, `example-master.pdf` | 박사 및 석사 전체 논문 컴파일 예시 |
 | `.latexmkrc` | XeLaTeX, Biber, makeindex 빌드 설정 |
@@ -83,7 +84,7 @@ Introduction과 Examples 장은 각각 `chapters/introduction.bib`, `chapters/ex
 | 영문 본문 | Times New Roman 우선 | Times New Roman 우선 |
 | 국문요지 | AppleMyungjo, Batang 설치 시 우선 사용 | Batang 우선 |
 | 과학 그림 | Arial 우선 | Arial 우선 |
-| HY-in 서류 예제 | Nanum Gothic Regular 설치 권장 | Nanum Gothic Regular 설치 권장 |
+| HY-in 서류 예제 | 포함된 Nanum Gothic Regular | 포함된 Nanum Gothic Regular |
 
 ### Windows 실제 빌드 검증 (2026-12-19)
 
@@ -104,7 +105,7 @@ Introduction과 Examples 장은 각각 `chapters/introduction.bib`, `chapters/ex
 | 기본 LaTeX 클래스 및 패키지 | LaTeX 기본 `report`, `article`, `setspace`, `footmisc`, `lmodern`, `fontspec`, `geometry`, `graphicx`, `subcaption`(caption 포함), `placeins`, `pgf`(TikZ 포함), `mathtools`, `amsmath`, `amssymb`(amsfonts), `siunitx`, `booktabs`, `indentfirst`, `nomencl`(nomencl.ist 포함), `enumitem`, `hyperref`, `xurl`, `biblatex`. 배포판이 제공하는 하위 의존성도 함께 설치합니다. |
 | 추가 그림용 패키지 | TikZ/PGFPlots PDF를 새로 만들 때 `standalone`, `pgfplots` 1.18 호환, `unicode-math`, Latin Modern Math 글꼴(`latinmodern-math.otf`)을 설치합니다. |
 | 본문 글꼴 | Times New Roman 권장, 없으면 TeX Gyre Termes. 국문 Batang 권장, 없으면 AppleMyungjo 또는 Noto Serif CJK KR 중 하나 필요. |
-| 그림 및 서약서 글꼴 | 그림은 Arial 및 Arial Italic 권장, 대체 Latin Modern Sans. 서약서 재생성 시 Nanum Gothic Regular 권장, 대체 Apple SD Gothic Neo, Malgun Gothic 또는 Noto Sans CJK KR. |
+| 그림 및 서약서 글꼴 | 그림은 Arial 및 Arial Italic 권장, 대체 Latin Modern Sans. 서약서 재생성은 포함된 Nanum Gothic Regular 파일을 사용하며, 파일이 없으면 시스템 글꼴을 선택합니다. |
 | 작업 폴더 | 템플릿 전체 파일, 숨김 설정 파일, 그림 PDF 및 서약서 PDF를 상대 경로 그대로 보관합니다. 작업 폴더와 임시 폴더에 읽기·쓰기 권한 및 충분한 여유 공간이 필요합니다. |
 | Python (선택) | Matplotlib 그림을 다시 생성할 때만 Python, NumPy 및 Matplotlib이 필요합니다. 현재 예제에는 Matplotlib의 `layout="constrained"`가 지원되는 버전을 사용합니다. |
 | 편집 도구 (선택) | VS Code 및 LaTeX Workshop, PDF 뷰어. HWP 서류 편집에는 HWP 호환 편집기가 필요합니다. |
@@ -156,7 +157,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 | VS Code에서만 빌드 실패 / 잘못된 문서 빌드 | `template/` 폴더를 VS Code 작업 폴더로 열고 기본 레시피를 선택합니다. PowerShell과 VS Code의 PATH 및 LaTeX Workshop Output 로그를 비교합니다. |
 | 빌드 후 목차·인용이 계속 이전 상태 | `build/main.log`, `build/main.blg` 및 `build/main.ilg`를 확인합니다. 필요하면 `latexmk -C main.tex`로 생성된 보조 파일과 출력물을 정리한 뒤 전체 빌드를 다시 실행합니다. |
 
-글꼴 선택 순서 및 대체 글꼴은 `main.tex`, `forms/research-ethics-pledges.tex`, `figures/figfonts.tex`에 작성했습니다. 글꼴에 따라 줄바꿈과 글자 폭이 달라질 수 있으므로 최종 PDF의 표지, 요지, 목차 및 전체 페이지를 확인합니다. 공식 HY-in 서류에 사용된 나눔고딕이 없는 경우 예제 서약서에는 다른 고딕 계열 글꼴이 사용될 수 있습니다. [Nanum Gothic 원본 글꼴](https://github.com/google/fonts/tree/main/ofl/nanumgothic)을 설치하면 예제의 글자 모양이 원문에 더 가까워집니다.
+글꼴 선택 순서 및 대체 글꼴은 `main.tex`, `forms/research-ethics-pledges.tex`, `figures/figfonts.tex`에 작성했습니다. 글꼴에 따라 줄바꿈과 글자 폭이 달라질 수 있으므로 최종 PDF의 표지, 요지, 목차 및 전체 페이지를 확인합니다. 서약서에는 `forms/NanumGothic-Regular.ttf`를 포함하여 시스템 설치 없이 동일한 글꼴을 사용할 수 있도록 했습니다. [Nanum Gothic 원본 글꼴](https://github.com/google/fonts/tree/main/ofl/nanumgothic)
 
 ### 전체 논문 빌드
 
@@ -232,7 +233,7 @@ A4 용지는 21 × 29.7 cm이며, 학교 양식의 좌우 3.5 cm 및 상하 4 cm
 
 `forms/research-ethics-pledges.tex`는 2026년 12월 18일 HY-in 박사과정 출력 PDF에 근거한 작성용 예제이며, 국문(1쪽), 영문(2쪽) 연구윤리서약서로 구성됩니다. 국문·영문 서약서 모두 동일한 테두리 및 본문 좌우 경계를 적용했습니다. 국문 본문은 양쪽 정렬, 영문 본문은 왼쪽 정렬입니다. macOS에서 나눔고딕 대신 Apple SD Gothic Neo를 사용하는 경우 본문 장평을 보정합니다. 실제 출력 PDF와 완전히 동일한 글꼴·줄폭까지 보장할 수는 없습니다. 석사과정도 개인의 HY-in에서 출력된 서류를 사용합니다.
 
-원본 PDF는 나눔고딕 Regular 글자 외곽선을 굵게 그리는 방식으로 국문 하단과 영문 제목을 출력합니다. 예제에도 같은 방식으로 국문 18bp 글자에 0.6bp 외곽선, 영문 20bp 글자에 약 0.667bp 외곽선을 적용했습니다. 나눔고딕 Regular를 설치하거나 `forms/`에 `NanumGothic-Regular.ttf` 또는 `NanumGothic.ttf`를 두면 해당 글꼴로 재생성합니다.
+원본 PDF는 나눔고딕 Regular 글자 외곽선을 굵게 그리는 방식으로 국문 하단과 영문 제목을 출력합니다. 예제에도 같은 방식으로 국문 18bp 글자에 0.6bp 외곽선, 영문 20bp 글자에 약 0.667bp 외곽선을 적용했습니다. `forms/`에 포함한 원본 `NanumGothic-Regular.ttf`를 우선 사용합니다. 글꼴 파일에는 [SIL Open Font License 1.1](forms/NanumGothic-OFL.txt)이 적용됩니다.
 
 서약서의 양식과 학위명, 날짜, 영문 이름/학과 표기는 포털에서 자동으로 채워집니다. 최종 제출에 사용할 연구윤리서약서는 HY-in의 `신청 > 논문 > 논문심사결과보고서`에서 출력한 서류에 서명한 뒤 사용합니다. 예제 서약서 PDF 대신 실제 서명 PDF 페이지를 삽입하면 원래 서류의 글꼴, 테두리, 내용 및 배치가 유지됩니다.
 
@@ -265,4 +266,4 @@ A4 용지는 21 × 29.7 cm이며, 학교 양식의 좌우 3.5 cm 및 상하 4 cm
 
 ## 라이선스
 
-템플릿의 LaTeX 소스, 설명 문서 및 직접 작성한 예제는 원본 템플릿과 동일한 [CC BY 4.0](LICENSE)을 적용합니다. 기존 MIT 라이선스 고지는 [LICENSE-uchicago.txt](LICENSE-uchicago.txt)에, 출처와 수정 내역 및 학교 제공 자료의 범위는 [NOTICE.md](NOTICE.md)에 명시했습니다. 학교에서 배포한 HWP 양식과 공식 서약 문구의 권리는 해당 권리자에게 귀속됩니다.
+템플릿의 LaTeX 소스, 설명 문서 및 직접 작성한 예제는 원본 템플릿과 동일한 [CC BY 4.0](LICENSE)을 적용합니다. 기존 MIT 라이선스 고지는 [LICENSE-uchicago.txt](LICENSE-uchicago.txt)에, 출처와 수정 내역 및 학교 제공 자료의 범위는 [NOTICE.md](NOTICE.md)에 명시했습니다. 학교에서 배포한 HWP 양식과 공식 서약 문구의 권리는 해당 권리자에게 귀속됩니다. 포함된 나눔고딕 글꼴에는 별도의 [OFL 1.1](forms/NanumGothic-OFL.txt)이 적용됩니다.
