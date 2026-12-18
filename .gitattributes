@@ -1,0 +1,12 @@
+* text=auto
+*.tex text eol=lf
+*.cls text eol=lf
+*.bib text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+.latexmkrc text eol=lf
+*.pdf binary
+*.hwp binary
+*.ttf binary

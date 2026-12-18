@@ -1,0 +1,25 @@
+# The official signed approval form and ethics pledges contain personal data.
+private/
+build/
+__pycache__/
+.DS_Store
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.ilg
+*.log
+*.lof
+*.lot
+*.nlo
+*.nls
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+# 한글 문서의 백업·자동저장 파일
+*.bak
+*.asv

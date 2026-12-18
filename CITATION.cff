@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this template if you use or adapt it."
+title: "Hanyang University English Thesis LaTeX Template"
+type: software
+authors:
+  - name: "jojaegang"
+version: "1.0.0"
+license: CC-BY-4.0
+references:
+  - type: software
+    title: "Hanyang University Ph.D. dissertations template"
+    authors:
+      - given-names: Yu
+        family-names: Zhao
+    url: "https://www.overleaf.com/latex/templates/hanyang-university-ph-dot-d-dissertations-template/rryjnmjxdzzd"
