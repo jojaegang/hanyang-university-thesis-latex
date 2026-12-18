@@ -1,0 +1,35 @@
+% !TeX program = xelatex
+% PGFPlots로 만든 벡터 그래프. xelatex tikz-plot.tex
+% 좌표 및 함수는 합성 예시이며 실제 측정값이 아니다.
+\documentclass[border=1mm]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{figfonts}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    % PGFPlots의 width/height는 축과 레이블 배치에 영향을 준다.
+    % standalone 여백을 포함한 실제 PDF 크기는 현재 약 13.15 x 5.36 cm이다.
+    % 축 제목과 범례를 바꾸면 경계가 달라질 수 있으므로 출력 후 실제 크기를 확인한다.
+    width=13.1cm, height=5.8cm,
+    xmin=500, xmax=700, ymin=0, ymax=1.08,
+    xlabel={Wavelength (nm)},
+    ylabel={Normalized intensity (a.u.)},
+    tick align=inside,
+    major tick length=2pt,
+    axis line style={line width=0.6pt},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none},
+  ]
+    % 함수로 계산한 모델 곡선. 범위와 표본 수를 명시한다.
+    \addplot[blue!75!black,line width=0.9pt,domain=500:700,samples=120]
+      {1/(1+((x-600)/32)^2)};
+    \addlegendentry{Model}
+    % 실제 데이터가 있다면 아래 좌표를 교체하거나 addplot table을 사용한다.
+    % 축에 물리 단위를 쓴다. a.u.는 정규화되거나 임의 단위일 때만 사용한다.
+    \addplot[only marks,mark=o,mark size=1.9pt,red!75!black,line width=0.65pt]
+      coordinates {(500,0.11) (525,0.17) (550,0.31) (575,0.60)
+        (600,0.97) (625,0.64) (650,0.28) (675,0.16) (700,0.09)};
+    \addlegendentry{Sample points}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

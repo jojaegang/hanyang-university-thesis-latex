@@ -1,0 +1,85 @@
+% !TeX root = ../main.tex
+% 이 장의 표, 그래프 및 측정 데이터는 모두 합성 예시이며 실제 연구 내용이 아니다.
+% 이 장의 참고문헌은 examples.bib에서 읽으며 Chapter 1과 독립적으로 번호를 부여한다.
+\begin{refsection}[chapters/examples.bib]
+\chapter{Examples of scientific content}
+\label{ch:examples}
+
+\section{Equations}
+% 변수는 수학 모드($...$), 단위는 siunitx를 사용한다. 문장 안의 식도 구두점을 맞춘다.
+% 식 번호와 참조는 equation/label/eqref로 자동 관리한다.
+An exponential model is expressed as
+\begin{equation}
+  y(t) = A \exp(-t/\tau),
+  \label{eq:example-decay}
+\end{equation}
+where $A$ is the initial amplitude and $\tau$ is the time constant (for example, \SI{1.8}{\second}). Equation~\eqref{eq:example-decay} provides a model for the synthetic data shown below.
+
+The following fictional citation demonstrates the format of a journal article reference~\cite{examples-dummy-article}.
+
+\section{Figures}
+% A4(21 x 29.7 cm), 좌우 여백 각 3.5 cm, 상하 여백 각 4 cm이다.
+% 본문 전체 폭은 14 cm, 높이는 21.7 cm이다. 그림의 권장 폭은 13.5 cm 이내이며,
+% 높이는 그림 캡션과 여백이 같은 페이지에 들어갈 수 있도록 충분히 남긴다.
+% 13.5 cm는 본 템플릿의 제작 권장값이며 학교가 지정한 고정 그림 크기는 아니다.
+% 그림은 가급적 PDF 벡터 파일을 사용한다. 자연 크기로 삽입하면 그림 제작 시 선언한
+% 축 눈금·범례 7 pt, 축 제목·설명 8 pt, 패널 문자 9 pt 크기를 유지할 수 있다.
+% 전체 폭이 넘는 경우 \includegraphics[width=\linewidth]{...}로 축소한다.
+% 본문 내 \linewidth는 14 cm이고 subfigure 내에서는 해당 패널의 폭이 된다.
+% 두 그림을 수평 배치할 때는 각각 약 6.5 cm(0.47\textwidth)로 설계하고 간격을 남긴다.
+% 높이 제한이 필요하면 width=\linewidth,height=17cm,keepaspectratio를 함께 지정한다.
+% 글꼴과 선의 최종 크기도 그림의 축소 비율만큼 작아진다. 예: 18 cm 그림을 13.5 cm로
+% 줄이면 8 pt 글자는 6 pt가 된다. 처음부터 최종 인쇄 크기로 그림을 만드는 것을 권장한다.
+% PNG/JPEG 사용 시 최종 인쇄 너비와 해상도를 기준으로 픽셀 수를 계산한다.
+% 예: 13.5 cm 폭, 300 dpi이면 최소 약 1,595 px, 600 dpi이면 약 3,189 px이다.
+% 그림 캡션은 그림 아래, 표 캡션은 표 위에 배치한다. \label은 \caption 바로 뒤에 작성한다.
+% 본문에서는 Figure~\ref{fig:name}로 참조한다. 번호는 장별로 자동 부여된다.
+
+Figure~\ref{fig:tikz-schematic} illustrates a generic optical setup drawn in TikZ.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/tikz-schematic.pdf}
+  \caption{Schematic of a generic optical measurement setup drawn using TikZ.}
+  \label{fig:tikz-schematic}
+\end{figure}
+
+Figure~\ref{fig:tikz-plot} compares an analytical model with illustrative sample points using PGFPlots.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/tikz-plot.pdf}
+  \caption{Synthetic spectral response generated using PGFPlots.}
+  \label{fig:tikz-plot}
+\end{figure}
+
+Figure~\ref{fig:matplotlib} demonstrates error bars and a two-dimensional intensity distribution. A fictional conference reference is provided as a second citation example~\cite{examples-dummy-conference}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{figures/matplotlib-example.pdf}
+  \caption{Matplotlib examples. (a) Synthetic decay data and model. (b) Synthetic intensity distribution.}
+  \label{fig:matplotlib}
+\end{figure}
+% 다음 절로 넘어가기 전에 위 그림들이 현재 절의 뒤에 남지 않도록 한다.
+\FloatBarrier
+
+\section{Tables}
+% 표는 상단에 캡션을 두고 단위는 각 열 제목에 명시한다.
+% 글자 크기, 식별 가능한 열 제목, 숫자 정렬을 확인한다. 실제 측정 데이터로 교체한다.
+Table~\ref{tab:example} shows illustrative values for the example model.
+\begin{table}[htbp]
+  \centering
+  \caption{Illustrative model parameters.}
+  \label{tab:example}
+  \begin{tabular}{lcc}
+    \toprule
+    Parameter & Symbol & Value \\
+    \midrule
+    Initial amplitude & $A$ & 1.0 \\
+    Decay time (s) & $\tau$ & 1.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% 그림과 표를 모두 출력한 뒤 이 장의 참고문헌을 출력한다.
+\FloatBarrier
+\printbibliography[heading=subbibliography,title={References}]
+\end{refsection}

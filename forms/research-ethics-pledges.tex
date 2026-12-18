@@ -1,0 +1,178 @@
+% !TeX program = xelatex
+% Unofficial, editable preparation sample based on the HY-in printout
+% observed on 2026-12-18. Use the actual HY-in PDF for submission.
+\documentclass[a4paper]{article}
+\usepackage[margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Nanum Gothic is used by the portal. The other fonts allow local compilation
+% on macOS, Windows and systems with Noto Sans CJK installed.
+% HY-in uses straight double quotation marks. Disable TeX's quote remapping.
+\defaultfontfeatures{Ligatures=TeXOff}
+\newcommand{\PledgeBodyFontAdjustment}{}
+% HY-in PDF는 나눔고딕 Regular의 외곽선을 함께 그려 굵게 출력한다.
+% 국문 하단은 18bp 글자에 0.6bp 외곽선, 영문 제목은 20bp 글자에 약 0.667bp
+% 외곽선을 사용한다. XeTeX의 FakeBold=3.32로 이 굵기를 재현한다.
+\newcommand{\PledgeBoldText}[1]{{\addfontfeatures{FakeBold=3.32}#1}}
+% 나눔고딕 Regular TTF를 forms/에 직접 두면 시스템 설치 없이도 사용할 수 있다.
+\IfFileExists{NanumGothic-Regular.ttf}{\setmainfont{NanumGothic-Regular.ttf}}{%
+  \IfFileExists{NanumGothic.ttf}{\setmainfont{NanumGothic.ttf}}{%
+    \IfFontExistsTF{NanumGothic}{\setmainfont{NanumGothic}}{%
+      \IfFontExistsTF{Nanum Gothic}{\setmainfont{Nanum Gothic}}{%
+        \IfFontExistsTF{Apple SD Gothic Neo}{%
+          \setmainfont{Apple SD Gothic Neo}%
+          % HY-in 나눔고딕과 겹쳐 비교한 결과 대체 글꼴 본문 폭이 약 6% 좁다.
+          % macOS 대체 글꼴의 본문에만 장평을 보정한다. 나눔고딕은 원래 장평을 쓴다.
+          \renewcommand{\PledgeBodyFontAdjustment}{\addfontfeatures{FakeStretch=1.065}}}{%
+          \IfFontExistsTF{Malgun Gothic}{\setmainfont{Malgun Gothic}}{%
+            \setmainfont{Noto Sans CJK KR}}}}}}}
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 1pt
+
+% 아래는 작성용 예시의 입력 영역이다. 이름·학과·지도교수·출력일자는
+% 모두 실제 개인정보가 아닌 더미 값이다. 본인 정보에 맞게 HY-in 출력값을 확인한다.
+% 한양대학교 및 서약서의 고정 문구는 수정하지 않는다.
+% HY-in 박사 출력본의 학위명은 박사 / Doctor였다. 논문 표지의 Doctor of Philosophy와 다르다.
+% 석사 예제는 공통 양식의 학위명만 석사 / Master로 바꾼 작성용 예시이며,
+% research-ethics-pledges-master.tex에서 이 파일을 불러온다. 개인 HY-in 출력본을 확인한다.
+% 학과는 국문 공식 명칭, 영문 학과는 HY-in 출력본과 같은 대문자 표기를 사용한다.
+% 이 서약서의 영문 성명은 HY-in 출력본처럼 성과 이름 전체를 대문자로, 성부터 적는다.
+% 예제: HONG GILDONG. 논문 표지 및 영문요지에서는 Gil Dong Hong을 사용한다.
+% 영문 지도교수는 포털 출력본처럼 성, 이름 순으로 적고 각 단어의 첫 글자만 대문자로 쓴다.
+% 국문 날짜는 YYYY년 M월 D일, 영문 날짜는 MONTH D, YYYY 형식의 출력일자 예시다.
+% 논문 표지의 학위수여 년월을 이 서약서에 대신 입력하지 않는다.
+\ifdefined\HYUMasterPledge
+  \newcommand{\DegreeKO}{석사}
+  \newcommand{\DegreeEN}{Master}
+\else
+  \newcommand{\DegreeKO}{박사}
+  \newcommand{\DegreeEN}{Doctor}
+\fi
+\newcommand{\DepartmentKO}{예시공학과} % 국문 학과명 더미
+\newcommand{\DepartmentEN}{DEPARTMENT OF EXAMPLE ENGINEERING} % 영문 학과명 더미, HY-in 대문자 표기
+\newcommand{\StudentKO}{홍길동} % 국문 성명 더미
+\newcommand{\StudentEN}{HONG GILDONG} % 영문 성명 더미, HY-in 표기 순서
+\newcommand{\AdvisorKO}{김지도} % 지도교수 국문 성명 더미
+\newcommand{\AdvisorEN}{Kim, Jido} % 지도교수 영문 성명 더미
+\newcommand{\PledgeDateKO}{2029년\ 12월\ 15일} % HY-in 출력일 더미, 논문 학위수여일과 별도
+\newcommand{\PledgeDateEN}{DECEMBER 15, 2029} % 영문 출력일 더미, 월 이름 대문자
+% The original PDF uses A4 and fixed form positions. Coordinates below are
+% in PDF points (bp) from the top-left of the page; widths are in bp as well.
+% 학교 서류의 테두리 및 고정 요소는 동일한 위치를 유지한다. 이름·학과가 길어
+% 다른 줄 또는 서명란에 겹치는 경우 해당 본문 블록의 폭과 줄바꿈을 검토한다.
+% 최종 제출에는 개인별 HY-in 공식 출력본을 서명 후 삽입한다.
+\newcommand{\FormText}[4]{%
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{#3bp}{#3bp}\selectfont]
+    at (#1,#2) {#4};}
+\newcommand{\FormCenter}[4]{%
+  \node[anchor=base,inner sep=0pt,font=\fontsize{#3bp}{#3bp}\selectfont]
+    at (#1,#2) {#4};}
+% HY-in 원본 본문 영역은 x=75.96~521.14bp(폭 445.18bp)이고 실제 글자 시작점은
+% 77.74bp이다. 같은 좌우 경계를 설정한다. 영문은 왼쪽 정렬, 국문은 양쪽 정렬이다.
+% Windows에서 같은 글꼴 이름이라도 실제 글자 폭이 달라질 수 있다.
+% 영문 원본의 각 줄을 하나의 상자로 유지하고, 본문 폭을 넘는 줄만 가로 방향으로 보정한다.
+\newsavebox{\PledgeLineBox}
+\newcommand{\FormEnglishLine}[1]{%
+  \sbox{\PledgeLineBox}{#1}%
+  \ifdim\wd\PledgeLineBox>443.4bp
+    \resizebox{443.4bp}{\height}{\usebox{\PledgeLineBox}}%
+  \else
+    \usebox{\PledgeLineBox}%
+  \fi}
+\newcommand{\FormEnglishBlock}[2]{%
+  \node[anchor=north west,inner sep=0pt,text width=443.4bp,align=left,
+    font=\PledgeBodyFontAdjustment\fontsize{15bp}{19.04bp}\selectfont]
+    at (77.74,#1) {#2};}
+\newcommand{\FormKoreanBlock}[2]{%
+  \node[anchor=north west,inner sep=0pt,text width=443.4bp,align=justify,
+    font=\PledgeBodyFontAdjustment\fontsize{16bp}{20.03bp}\selectfont]
+    at (77.74,#1) {#2};}
+\newenvironment{formpage}{%
+  \null
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]
+}{%
+    \end{scope}
+  \end{tikzpicture}}
+
+% Page 1: 연구 윤리 서약서
+\newcommand{\EthicsPledgeKoreanPage}{%
+  \begin{formpage}
+    % HY-in PDF의 사각형 경로 [43.2, 79.52, 509.04, 682.92]를
+    % 페이지 위쪽 기준 좌표로 변환한 값이다. 영문/국문 모두 같은 테두리다.
+    \draw[line width=0.602bp] (43.2,79.56) rectangle (552.24,762.48);
+    \FormCenter{297.5}{148}{21}{연구 윤리 서약서}
+    % \linebreak로 첫 줄을 양쪽 정렬하고 문단 마지막 줄은 자연스럽게 왼쪽 정렬한다.
+    \FormKoreanBlock{188}{%
+      \hspace*{4bp}본인은 한양대학교 대학원생으로서 이 학위논문 작성 과정에서\linebreak
+      다음과 같이 연구 윤리의 기본 원칙을 준수하였음을 서약합니다.}
+    \FormKoreanBlock{248}{%
+      \hspace*{4bp}첫째, 지도교수의 지도를 받아 정직하고 엄정한 연구를 수행하여\linebreak
+      학위논문을 작성한다.}
+    \FormKoreanBlock{308}{%
+      \hspace*{4bp}둘째, 논문 작성시 위조, 변조, 표절 등 학문적 진실성을 훼손하는\linebreak
+      어떤 연구 부정행위도 하지 않는다.}
+    \FormKoreanBlock{368}{%
+      \hspace*{4bp}셋째, 논문 작성시 논문유사도 검증시스템 \char34 카피킬러\char34 등을 거쳐야\linebreak
+      한다.}
+    \FormCenter{297.5}{513}{10}{\PledgeDateKO}
+    \FormText{326}{586}{10}{학위명 :}
+    \FormText{375}{586}{10}{\DegreeKO}
+    \FormText{331}{614}{10}{학과 :}
+    \FormText{375}{614}{10}{\DepartmentKO}
+    \FormText{321}{642}{10}{지도교수 :}
+    \FormText{375}{642}{10}{\AdvisorKO}
+    \FormText{331}{669}{10}{성명 :}
+    \FormText{375}{669}{10}{\StudentKO}
+    \FormText{489}{669}{10}{(서명)}
+    % 원본 PDF의 첫 글자 기준점 x=58.23bp, 베이스라인 y=747.25bp.
+    % 글자 폭 16.92bp와 자간 29.27bp를 합친 46.19bp 등간격으로 위치를 지정한다.
+    \foreach \syllable [count=\index from 0] in {한,양,대,학,교,대,학,원,장,귀,하}{%
+      \FormText{{58.23+46.19*\index}}{747.25}{18}{\PledgeBoldText{\syllable}}}
+  \end{formpage}}
+
+% Page 2: Declaration of Ethical Conduct in Research
+\newcommand{\EthicsPledgeEnglishPage}{%
+  \begin{formpage}
+    \draw[line width=0.602bp] (43.2,79.56) rectangle (552.24,762.48);
+    \FormCenter{297.5}{136}{20}{\PledgeBoldText{Declaration of Ethical Conduct in Research}}
+    \FormEnglishBlock{171}{%
+      \FormEnglishLine{I, as a graduate student of Hanyang University, hereby declare}\\
+      \FormEnglishLine{that I have abided by the following Code of Research Ethics}\\
+      \FormEnglishLine{while writing this dissertation thesis, during my degree}\\
+      \FormEnglishLine{program.}}
+    \FormEnglishBlock{266}{%
+      \FormEnglishLine{\char34 First, I have strived to be honest in my conduct, to produce}\\
+      \FormEnglishLine{valid and reliable research conforming with the guidance of my}\\
+      \FormEnglishLine{thesis supervisor, and I affirm that my thesis contains honest,}\\
+      \FormEnglishLine{fair and reasonable conclusions based on my own careful}\\
+      \FormEnglishLine{research under the guidance of my thesis supervisor.}}
+    \FormEnglishBlock{381}{%
+      \FormEnglishLine{Second, I have not committed any acts that may discredit or}\\
+      \FormEnglishLine{damage the credibility of my research. These include, but are}\\
+      \FormEnglishLine{not limited to : falsification, distortion of research findings or}\\
+      \FormEnglishLine{plagiarism.}}
+    \FormEnglishBlock{476}{%
+      \FormEnglishLine{Third, I need to go through with Copykiller Program(Internet-}\\
+      \FormEnglishLine{based Plagiarism-prevention service) before submitting a}\\
+      \FormEnglishLine{thesis.\char34}}
+    \FormCenter{297.5}{598}{10}{\PledgeDateEN}
+    \FormText{50}{663}{10}{Degree :}
+    \FormText{157}{663}{10}{\DegreeEN}
+    \FormText{50}{690}{10}{Department :}
+    \FormText{157}{690}{10}{\DepartmentEN}
+    \FormText{50}{718}{10}{Thesis Supervisor :}
+    \FormText{157}{718}{10}{\AdvisorEN}
+    \FormText{50}{746}{10}{Name :}
+    \FormText{157}{746}{10}{\StudentEN}
+    \FormText{352}{746}{10}{(Signature)}
+  \end{formpage}}
+
+\begin{document}
+\EthicsPledgeKoreanPage
+\newpage
+\EthicsPledgeEnglishPage
+\end{document}

@@ -1,0 +1,34 @@
+% 공통 그림 글꼴 설정. XeLaTeX로 컴파일한다.
+% 그림을 논문에 원래 크기(최대 약 13.5 cm)로 넣으면 아래 수치가 인쇄 글자 크기다.
+% 축 눈금 및 범례 7 pt, 축 제목 및 설명 8 pt, 패널 문자 9 pt.
+% 이 수치는 템플릿의 과학 그림 제작 권장값이다. 논문에서 그림을 축소하면 글자와 선도
+% 같은 비율로 작아지므로, 최초 제작 단계에서 최종 인쇄 폭을 결정한다.
+% Arial을 우선하며 설치하지 않은 환경에서도 예제가 동작하도록 대체 글꼴을 사용한다.
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\IfFontExistsTF{Arial}{%
+  \setmainfont{Arial}
+  \setsansfont{Arial}
+  \setmathfont[range={up/{latin,Latin,greek,Greek,num}}]{Arial}
+  \setmathfont[range={it/{latin,Latin,greek,Greek}}]{Arial Italic}
+}{%
+  \setmainfont{Latin Modern Sans}
+  \setsansfont{Latin Modern Sans}}
+
+\newcommand{\figsmall}{\fontsize{7pt}{8.4pt}\selectfont}
+\newcommand{\figlabel}{\fontsize{8pt}{9.6pt}\selectfont}
+\newcommand{\figtitle}{\fontsize{9pt}{10.8pt}\selectfont}
+\newcommand{\panel}[1]{{\figtitle\textbf{#1}}}
+\tikzset{every node/.append style={font=\figlabel}}
+\makeatletter
+\@ifpackageloaded{pgfplots}{%
+  \pgfplotsset{every axis/.append style={
+    tick label style={font=\figsmall},
+    label style={font=\figlabel},
+    legend style={font=\figsmall},
+    title style={font=\figlabel},
+  }}
+}{}
+\makeatother
