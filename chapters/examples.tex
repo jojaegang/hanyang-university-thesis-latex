@@ -58,6 +58,16 @@ Figure~\ref{fig:matplotlib} demonstrates error bars and a two-dimensional intens
   \caption{Matplotlib examples. (a) Synthetic decay data and model. (b) Synthetic intensity distribution.}
   \label{fig:matplotlib}
 \end{figure}
+% 외부 이미지 파일(PNG/JPEG)은 graphicx의 includegraphics로 직접 불러온다.
+% 예제 PNG는 1200 x 800 px 합성 테스트 이미지이다. 인쇄 폭 6.5 cm에서 약 469 dpi이며
+% width만 지정하면 원본 종횡비가 유지된다. 실제 사진이나 현미경 이미지로 교체할 수 있다.
+Figure~\ref{fig:dummy-image} shows how an external raster image can be included in the thesis.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=6.5cm]{figures/dummy-image.png}
+  \caption{Example of an imported PNG image using a synthetic test pattern.}
+  \label{fig:dummy-image}
+\end{figure}
 % 다음 절로 넘어가기 전에 위 그림들이 현재 절의 뒤에 남지 않도록 한다.
 \FloatBarrier
 

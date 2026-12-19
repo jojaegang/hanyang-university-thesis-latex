@@ -1,0 +1,58 @@
+% !TeX root = ../main-ko.tex
+% 그림의 권장 폭은 13.5 cm, 본문 전체 폭은 14 cm. 자연 크기 PDF로 넣으면 글자·선 두께가 유지된다.
+% 그림 눈금·범례 7pt, 축 제목 8pt, 패널 문자 9pt 권장. 그림 크기와 이미지 해상도는 README 참고.
+% 모든 그래프는 합성 데이터이며 영문 예제의 그림 소스를 공유한다.
+\begin{refsection}[chapters/examples.bib]
+\chapter{과학 논문 작성 예시}\label{ch:examples}
+\section{수식}
+지수 감쇠 모형은 식~\eqref{eq:decay}와 같이 표현된다.
+\begin{equation}
+ y(t)=A\exp(-t/\tau)\label{eq:decay}
+\end{equation}
+여기서 $A$는 초기 진폭이고 $\tau$는 시간 상수(예: \SI{1.8}{\second})를 뜻한다. 가상 문헌 인용 예시는 다음과 같다~\cite{examples-dummy-article}.
+\section{그림}
+% 캡션은 그림 아래, 표 위에 두고 label은 caption 뒤에 작성한다. 그림 번호는 장별 자동 부여된다.
+그림~\ref{fig:schematic}은 가상의 광학 측정 구성을 나타낸다.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics{figures/tikz-schematic.pdf}
+ \caption{TikZ로 작성한 광학 측정 구성 모식도.}\label{fig:schematic}
+\end{figure}
+그림~\ref{fig:plot}은 PGFPlots를 사용한 모델과 가상 측정값의 예시이다.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics{figures/tikz-plot.pdf}
+ \caption{PGFPlots를 사용한 합성 스펙트럼 응답.}\label{fig:plot}
+\end{figure}
+그림~\ref{fig:matplotlib}은 오차막대와 이차원 분포를 보여준다~\cite{examples-dummy-conference}.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics{figures/matplotlib-example.pdf}
+ \caption{Matplotlib 예제. (a) 합성 감쇠 데이터와 모델. (b) 합성 강도 분포.}\label{fig:matplotlib}
+\end{figure}
+% 외부 PNG/JPEG 파일을 직접 포함하는 예시. 1200 x 800 px에서 인쇄 폭 6.5 cm는 약 469 dpi이다.
+% width만 설정하여 원본 종횡비를 유지한다. 실제 사진 또는 현미경 이미지로 교체할 수 있다.
+그림~\ref{fig:dummy-image}는 외부 래스터 이미지 파일을 논문에 포함하는 예시이다.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=6.5cm]{figures/dummy-image.png}
+ \caption{PNG 이미지 파일 불러오기 예시(합성 테스트 패턴).}\label{fig:dummy-image}
+\end{figure}
+\FloatBarrier
+\section{표}
+표~\ref{tab:example}에는 모델 변수의 예시 값이 정리되어 있다.
+\begin{table}[htbp]
+ \centering
+ \caption{모델 변수 예시.}\label{tab:example}
+ \begin{tabular}{lcc}
+  \toprule
+  변수 & 기호 & 값 \\
+  \midrule
+  초기 진폭 & $A$ & 1.0 \\
+  감쇠 시간 (s) & $\tau$ & 1.8 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+\FloatBarrier
+\printbibliography[heading=subbibliography,title={참고문헌}]
+\end{refsection}

@@ -90,11 +90,20 @@
   \node[anchor=north west,inner sep=0pt,text width=443.4bp,align=justify,
     font=\PledgeBodyFontAdjustment\fontsize{16bp}{20.03bp}\selectfont]
     at (77.74,#1) {#2};}
+% 두 예제의 오른쪽 테두리 바깥에만 표시하는 안내이다. 공식 HY-in 서약서는
+% 출력 후 서명하여 스캔한 PDF를 삽입하므로 이 예제 안내도 함께 대체된다.
+% 테두리 오른쪽 x=552.24bp와 A4 가장자리 x=595.28bp 사이에 세로로 배치한다.
+\newcommand{\FormSubmissionNotice}{%
+  \node[rotate=-90,inner sep=0pt,align=left,text=red,
+    font=\fontsize{10.5bp}{14bp}\selectfont]
+    at (574,421) {\PledgeBoldText{제출용: HY-in 홈페이지 출력 후 서명\textperiodcentered 스캔 필요}\\
+      다운로드 경로: 한양인(HY-in) > 신청 > 논문 > 논문심사결과보고서 > 출력};}
 \newenvironment{formpage}{%
   \null
   \begin{tikzpicture}[remember picture,overlay]
     \begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]
 }{%
+    \FormSubmissionNotice
     \end{scope}
   \end{tikzpicture}}
 
