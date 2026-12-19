@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+% 독립적인 벡터 그림 예제. 이 파일이 있는 폴더에서 xelatex tikz-schematic.tex 실행.
+% 예시는 가상의 광학 측정 구성이며 실제 연구 결과를 사용하지 않는다.
+% 논문 본문에서 \includegraphics{figures/tikz-schematic.pdf}로 불러온다.
+\documentclass[border=1mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{figfonts}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line width=0.6pt]
+  % 그림 경계는 13.2 x 3.3 cm, standalone의 border=1mm를 포함한 PDF는 약 13.4 x 3.5 cm이다.
+  % cm 단위 좌표를 수정하고 컴파일한 PDF의 실제 크기를 확인한다.
+  \path[use as bounding box] (0,-1.2) rectangle (13.2,2.1);
+  \definecolor{beam}{HTML}{2879B9}
+  \fill[beam!12] (1.8,0.24) -- (4.4,0.24) -- (6.7,0.08) --
+    (9.8,0.08) -- (9.8,-0.08) -- (6.7,-0.08) -- (4.4,-0.24) -- (1.8,-0.24) -- cycle;
+  \draw[beam,->,line width=0.9pt] (1.8,0)--(10,0);
+  % 소자 이름은 문장형 대소문자, 패널 번호는 필요한 경우만 소문자 a, b를 사용한다.
+  \draw[rounded corners=2pt,fill=gray!15] (0.4,-0.45) rectangle (1.8,0.45);
+  \node at (1.1,0.85) {Light source};
+  \draw[fill=beam!15] (4.4,-0.8) to[out=40,in=-40] (4.4,0.8)
+    to[out=-140,in=140] (4.4,-0.8);
+  \node at (4.4,1.2) {Lens};
+  \draw[fill=orange!20] (6.62,-0.72) rectangle (6.78,0.72);
+  \node at (6.7,1.2) {Sample};
+  \draw[rounded corners=2pt,fill=gray!15] (10,-0.5) rectangle (11.7,0.5);
+  \fill[gray!70] (10,-0.3) rectangle (10.15,0.3);
+  \node at (10.85,0.85) {Detector};
+  % 화살표에는 전달 방향을 표시하며 색상만으로 정보를 구분하지 않는다.
+  \draw[->,gray!75!black] (2.5,-0.9)--(3.7,-0.9);
+  \node[below] at (3.1,-0.9) {Propagation};
+\end{tikzpicture}
+\end{document}
