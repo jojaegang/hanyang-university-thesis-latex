@@ -1,0 +1,22 @@
+% !TeX root = ../main.tex
+% 장은 각 파일에서 \chapter로 시작한다. LaTeX가 Chapter 번호와 목차 항목을 자동 작성한다.
+% 영문 제목은 대소문자를 일관되게 사용한다. 예제는 첫 단어와 고유명사만 대문자로 쓴다.
+% 이 장에는 독립된 .bib 파일을 지정한다. 인용 번호는 각 refsection마다 [1]부터 시작한다.
+\begin{refsection}[chapters/introduction.bib]
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Research background}
+% 빈 줄이 새 문단을 뜻한다. 줄마다 \\를 넣어 수동으로 줄바꿈하지 않는다.
+This chapter introduces the research problem and motivates the need for the study. The main body of an English-language thesis is written in English, with a separate Korean abstract near the end of the document.
+
+Here is an example numerical citation~\cite{intro-dummy-book}. Multiple citations can be grouped together~\cite{intro-dummy-book,intro-dummy-article}. Replace these fictional references and this text with the relevant literature for your own research.
+
+\section{Scope of the thesis}
+% 장·절을 연결할 때 자동 번호를 사용한다. \label 이름 자체에는 공백을 넣지 않는다.
+Chapter~\ref{ch:examples} demonstrates figures, tables, and equations. The final chapter summarizes the example thesis.
+
+% 장의 마지막에 참고문헌을 출력한다. 이 장에서 인용한 문헌만 포함된다.
+% 목차에도 해당 장의 References가 절 항목으로 자동 추가된다.
+\printbibliography[heading=subbibliography,title={References}]
+\end{refsection}
